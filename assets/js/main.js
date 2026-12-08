@@ -112,6 +112,17 @@ document.addEventListener('DOMContentLoaded', function () {
   const formStatus = document.getElementById('form-status');
 
   if (ctaForm && typeof emailjs !== 'undefined') {
+    /* Antispam: campo trappola invisibile + tempo minimo di compilazione */
+    const trappola = document.createElement('input');
+    trappola.type = 'text';
+    trappola.name = 'campo_controllo';
+    trappola.tabIndex = -1;
+    trappola.autocomplete = 'off';
+    trappola.setAttribute('aria-hidden', 'true');
+    trappola.style.cssText = 'position:absolute; left:-9999px; width:1px; height:1px; opacity:0;';
+    ctaForm.appendChild(trappola);
+    const apertura = Date.now();
+
     ctaForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -132,6 +143,14 @@ document.addEventListener('DOMContentLoaded', function () {
       const gdpr = ctaForm.querySelector('[name="gdpr"]');
       if (gdpr && !gdpr.checked) {
         showStatus('error', 'Devi accettare la Privacy Policy per inviare il modulo.');
+        return;
+      }
+
+      /* In caso di blocco si mostra il telefono: un paziente vero non resta senza risposta */
+      const testoNome = nome ? nome.value.trim() : '';
+      const testoMessaggio = (ctaForm.querySelector('[name="messaggio"]')?.value || '').trim();
+      if (trappola.value || Date.now() - apertura < 3000 || sembraSpam(testoNome, testoMessaggio)) {
+        showStatus('error', 'Invio non riuscito. Riprova o chiama il +39 339 1565344.');
         return;
       }
 
@@ -168,6 +187,19 @@ document.addEventListener('DOMContentLoaded', function () {
         submitBtn.disabled = false;
       }
     });
+  }
+
+  /* Parola unica lunga con maiuscole e minuscole alternate a caso */
+  function testoCasuale(testo) {
+    const cambi = testo.match(/[a-z](?=[A-Z])|[A-Z](?=[a-z])/g) || [];
+    return testo.length >= 12 && !/\s/.test(testo) && cambi.length >= 3;
+  }
+
+  function sembraSpam(nome, messaggio) {
+    const tutto = `${nome} ${messaggio}`;
+    if (/https?:\/\/|www\./i.test(tutto)) return true;
+    if (/[Ѐ-ӿ一-鿿]/.test(tutto)) return true;
+    return testoCasuale(nome) && (!messaggio || testoCasuale(messaggio));
   }
 
   function showStatus(type, message) {
