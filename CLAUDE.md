@@ -93,26 +93,22 @@ federicarota/             ← root del repo GitHub (deploy Netlify da root)
 - SMTP: Libero (`federota@libero.it`) — testato e funzionante
 - Piano gratuito: 200 email/mese (sufficiente per studio privato)
 - Validazione lato JS: nome, telefono e privacy policy obbligatori (novalidate sul form)
-- I dati NON vengono archiviati su server terzi
+- I dati transitano dai server EmailJS (la conservazione del contenuto va disattivata nel template con "Do not save private data"); non scrivere "nessun dato su server terzi" nei testi del sito
+- Template EmailJS: destinatario, oggetto e From Name fissi; Reply To `{{email}}`; Auto-Reply da tenere disattivata
+- Campo messaggio: avviso di non inserire patologie, sintomi, terapie o referti (classe `.form-hint`, Dicembre 2026)
+- Antispam lato JS in `main.js` (Dicembre 2026, commit `22c2c18`): campo trappola, tempo minimo 3s, filtro contenuti. Non ferma chiamate dirette a EmailJS: se lo spam continua, valutare Netlify Forms o reCAPTCHA
 
 ### Doctolib
 ~~Rimosso dal sito (Marzo 2026) su decisione della cliente. Tutti i riferimenti a Doctolib e `[LINK-DOCTOLIB]` sono stati eliminati dall'HTML.~~
 
 ### Google Analytics 4
-- Tag: ✅ `G-WR55X0FHSX` — configurato Aprile 2026
-- Snippet inserito in tutti e 17 i file HTML pubblici (homepage, chi-sono, prenota, privacy, guide/index, 5 articoli guide, 6 specializzazioni)
-- Modalità **cookieless** attiva — nessun cookie scritto nel browser:
-  ```js
-  gtag('config', 'G-WR55X0FHSX', {
-    anonymize_ip: true,
-    storage: 'none',
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
-  ```
+~~Tag `G-WR55X0FHSX` (Aprile 2026, cookieless)~~ → **Rimosso dal sito (Dicembre 2026)**: lo script, anche senza cookie, mandava dati a Google su tutti i visitatori e non era dichiarato nell'informativa. Evento `form_contatto_inviata` rimosso da `main.js`. La proprietà GA4 su Google resta consultabile (storico).
+- Misurazione delle conversioni: conteggio delle email ricevute + Search Console (da attivare) + Profilo Google dell'attività. Se serve di più: strumento senza cookie (Plausible/Umami), da valutare sul piano legale.
+- Se si reintroduce un analytics con cookie: banner di consenso, script caricato solo dopo "Accetta", informativa aggiornata.
 
 ### Google Maps embed
-- Usare embed statico (no API key, no cookie banner)
+- Usare embed statico (no API key). Contenuto di terze parti: citato nell'informativa privacy; i cookie che può impostare vanno verificati in DevTools
+- Valutare il caricamento al clic (miglioria privacy, non ancora fatta)
 - URL embed: `https://www.google.com/maps/embed?pb=...` con pin Via Brennero 3 Roma
 
 ---

@@ -675,6 +675,13 @@ textarea.form-control {
   min-height: 88px;
 }
 
+.form-hint {
+  margin: var(--space-2, 0.5rem) 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
 .form-checkbox {
   display: flex;
   align-items: flex-start;

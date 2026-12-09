@@ -96,13 +96,8 @@
             <label class="form-label" for="cta-messaggio">
               Messaggio <span style="font-size:0.75rem; color:var(--color-text-muted); font-weight:400;">(opzionale)</span>
             </label>
-            <textarea
-              id="cta-messaggio"
-              name="messaggio"
-              class="form-control"
-              placeholder="Messaggio (opzionale)"
-              rows="3"
-            ></textarea>
+            <textarea id="cta-messaggio" name="messaggio" aria-describedby="cta-messaggio-hint" class="form-control" placeholder="Messaggio (opzionale) &mdash; es. prima visita o controllo, fascia oraria preferita" rows="3"></textarea>
+            <p class="form-hint" id="cta-messaggio-hint">Per tutelare la tua riservatezza, indica solo il motivo generale del contatto (per esempio prima visita o controllo, fascia oraria preferita). Non inserire patologie, sintomi, terapie o referti: ne parleremo in visita.</p>
           </div>
 
           <!-- GDPR checkbox (required) -->

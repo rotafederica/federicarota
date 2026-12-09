@@ -72,19 +72,6 @@
   }
   </script>
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WR55X0FHSX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WR55X0FHSX', {
-    anonymize_ip: true,
-    storage: 'none',
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
-  </script>
 </head>
 
 <body>
@@ -190,7 +177,7 @@
               <span class="booking-option__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span> Invia una richiesta
             </h2>
             <p style="color:var(--color-text-muted); margin-bottom:2rem; line-height:var(--leading-relaxed);">
-              Compila il form e ti ricontatteremo entro 24 ore per confermare l&rsquo;appuntamento. Nessun redirect, nessun dato archiviato su server terzi.
+              Compila il form e ti ricontatteremo entro 24 ore per confermare l&rsquo;appuntamento. Nessun redirect: la richiesta viene inoltrata via email allo studio.
             </p>
 
             <div class="cta-form">
@@ -209,7 +196,8 @@
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="cta-messaggio">Messaggio <span style="font-size:0.75rem; color:var(--color-text-muted); font-weight:400;">(opzionale)</span></label>
-                  <textarea id="cta-messaggio" name="messaggio" class="form-control" placeholder="Messaggio (opzionale) — es. tipo di visita, fascia oraria preferita" rows="4"></textarea>
+                  <textarea id="cta-messaggio" name="messaggio" aria-describedby="cta-messaggio-hint" class="form-control" placeholder="Messaggio (opzionale) &mdash; es. prima visita o controllo, fascia oraria preferita" rows="4"></textarea>
+                  <p class="form-hint" id="cta-messaggio-hint">Per tutelare la tua riservatezza, indica solo il motivo generale del contatto (per esempio prima visita o controllo, fascia oraria preferita). Non inserire patologie, sintomi, terapie o referti: ne parleremo in visita.</p>
                 </div>
                 <div class="form-group">
                   <label class="form-checkbox">
